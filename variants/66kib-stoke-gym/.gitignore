@@ -1,0 +1,26 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+.venv/
+.cache/
+build/
+data/
+results/
+
+# Local STOKE clone used during the scratch prototype. Do not publish-vendor it.
+stoke/
+
+# Local Docker credential workaround.
+.docker-empty/
+
+# Generated STOKE task outputs.
+stoke_tasks/**/a.out
+stoke_tasks/**/*.o
+stoke_tasks/**/bins/
+stoke_tasks/**/*.tc
+stoke_tasks/**/pin.log
+stoke_tasks/**/*_result.s

@@ -1,0 +1,10 @@
+FROM --platform=linux/amd64 stanfordpl/stoke:latest
+
+# The public image has the wrapper script but not the search/testcase binaries.
+# Generate validator handlers first; the upstream Makefile misses this dependency
+# for bin/stoke_search on a clean tree.
+RUN cd /home/stoke/stoke \
+    && ./configure.sh --no-cvc4 \
+    && make src/validator/handlers.h \
+    && make -j2 bin/stoke_search bin/stoke_testcase bin/stoke_extract bin/stoke_replace \
+    && /home/stoke/stoke/bin/stoke optimize --help >/tmp/stoke-optimize-help.txt

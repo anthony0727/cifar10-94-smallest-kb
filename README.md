@@ -77,3 +77,5 @@ deterministic byte accounting, and the eval/packaging harness.
 This repo is only for the CIFAR artifact result. It does not currently depend
 on STOKE or Gymnasium; those search experiments live in the separate `fun-gym`
 repo until they produce a real CIFAR artifact improvement.
+
+The [66 KiB experiment](variants/66kib-stoke-gym/) preserves the earlier compression result, its packaging code and the accompanying STOKE environment.
