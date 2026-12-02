@@ -1,0 +1,110 @@
+[
+  {
+    "artifact": "experiments/strict_compression_const/tiniest-log6-zstd22-no-run-no-manifest.tar.zst",
+    "artifact_bytes": 61809,
+    "drop_manifest": true,
+    "drop_run": true,
+    "sha256": "4be1c73bd9f9b09df1c34806d2f512fb6ea45cbabccb6f228dc1802d033fc99e",
+    "strip_manifest_name": false,
+    "zstd_level": 22
+  },
+  {
+    "artifact": "experiments/strict_compression_const/tiniest-log6-zstd19-no-run-no-manifest.tar.zst",
+    "artifact_bytes": 61812,
+    "drop_manifest": true,
+    "drop_run": true,
+    "sha256": "8e76fa3b0c3a7acff2ef0ae3ceba811b779820d1d0113b0a5a2574aff5a19c60",
+    "strip_manifest_name": false,
+    "zstd_level": 19
+  },
+  {
+    "artifact": "experiments/strict_compression_const/tiniest-log6-zstd22-no-run-manifest-min.tar.zst",
+    "artifact_bytes": 61872,
+    "drop_manifest": false,
+    "drop_run": true,
+    "sha256": "da29339f836284c45e3d1a6b668a1820e9554b32480421e2b854bf16b6befef1",
+    "strip_manifest_name": true,
+    "zstd_level": 22
+  },
+  {
+    "artifact": "experiments/strict_compression_const/tiniest-log6-zstd19-no-run-manifest-min.tar.zst",
+    "artifact_bytes": 61878,
+    "drop_manifest": false,
+    "drop_run": true,
+    "sha256": "9fa3e897f8cdd3689e950c9b1c3be72d8a38ced87c79cefcd676e05952421b27",
+    "strip_manifest_name": true,
+    "zstd_level": 19
+  },
+  {
+    "artifact": "experiments/strict_compression_const/tiniest-log6-zstd19-no-manifest.tar.zst",
+    "artifact_bytes": 61898,
+    "drop_manifest": true,
+    "drop_run": false,
+    "sha256": "ed0d42a81419b8ff080a2f1e0935ceece9ec7f9724949e6a3998ec166e297c90",
+    "strip_manifest_name": false,
+    "zstd_level": 19
+  },
+  {
+    "artifact": "experiments/strict_compression_const/tiniest-log6-zstd22-no-run.tar.zst",
+    "artifact_bytes": 61899,
+    "drop_manifest": false,
+    "drop_run": true,
+    "sha256": "5d9b6a1a524dc12efa2f4712973d4b6fe5d2ea591671935d63d68c76765c4676",
+    "strip_manifest_name": false,
+    "zstd_level": 22
+  },
+  {
+    "artifact": "experiments/strict_compression_const/tiniest-log6-zstd19-no-run.tar.zst",
+    "artifact_bytes": 61906,
+    "drop_manifest": false,
+    "drop_run": true,
+    "sha256": "ac5a3d6fe8ac70845fa52f1333e3956183a7165cc8ac63567eb43b57f64e224e",
+    "strip_manifest_name": false,
+    "zstd_level": 19
+  },
+  {
+    "artifact": "experiments/strict_compression_const/tiniest-log6-zstd19-manifest-min.tar.zst",
+    "artifact_bytes": 61987,
+    "drop_manifest": false,
+    "drop_run": false,
+    "sha256": "25241eeb8da9e6de488879d9e09632ef45838b85a657f10a9b499cfc032fd664",
+    "strip_manifest_name": true,
+    "zstd_level": 19
+  },
+  {
+    "artifact": "experiments/strict_compression_const/tiniest-log6-zstd22-manifest-min.tar.zst",
+    "artifact_bytes": 62005,
+    "drop_manifest": false,
+    "drop_run": false,
+    "sha256": "3a05132ef56fe911189eecaefd67cb0c340d650232e051b71f2beaa5958cb93c",
+    "strip_manifest_name": true,
+    "zstd_level": 22
+  },
+  {
+    "artifact": "experiments/strict_compression_const/tiniest-log6-zstd22-no-manifest.tar.zst",
+    "artifact_bytes": 62015,
+    "drop_manifest": true,
+    "drop_run": false,
+    "sha256": "6e559584cff63caf7cf59d267d837b7269a35fd89a6b7a13223f86a18d054f61",
+    "strip_manifest_name": false,
+    "zstd_level": 22
+  },
+  {
+    "artifact": "experiments/strict_compression_const/tiniest-log6-zstd22.tar.zst",
+    "artifact_bytes": 62020,
+    "drop_manifest": false,
+    "drop_run": false,
+    "sha256": "f1693e21d80b41c01aaf85188ee63207880f206152dc35e7742f731af682b77a",
+    "strip_manifest_name": false,
+    "zstd_level": 22
+  },
+  {
+    "artifact": "experiments/strict_compression_const/tiniest-log6-zstd19.tar.zst",
+    "artifact_bytes": 62026,
+    "drop_manifest": false,
+    "drop_run": false,
+    "sha256": "79ac04de7147f2f4c03238b259eb822aa1cf0d5e28b431cc343a2685c1c413c9",
+    "strip_manifest_name": false,
+    "zstd_level": 19
+  }
+]

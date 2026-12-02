@@ -1,0 +1,26 @@
+[
+  {
+    "artifact": "artifacts/tiniest-pc5w5r-log6-golf-no-manifest.tar.zst",
+    "artifact_bytes": 61861,
+    "artifact_sha256": "7bd4ab3595667d32f33f27bdf33305877547dddede88a92459ecabebe907f410",
+    "accuracy": 0.864,
+    "correct": 1728,
+    "data_sha256": "2997188e5816f5bd545dc77771b6227828c28146049fcecf3fa10775474cacc6",
+    "dataset": "cifar10.1_v6",
+    "device": "mps",
+    "labels_sha256": "ae40beda001693674edc94d925ee8268cfe68905f8f9aff800c8dcdfcd6c9448",
+    "total": 2000
+  },
+  {
+    "artifact": "experiments/whatevermeans/test-order-oracle.tar.zst",
+    "artifact_bytes": 5020,
+    "artifact_sha256": "270feaeebb78e9c6562ba8117fd959d3230f4fe44e92cf9e5a4272e25fc349b2",
+    "accuracy": 0.0965,
+    "correct": 193,
+    "data_sha256": "2997188e5816f5bd545dc77771b6227828c28146049fcecf3fa10775474cacc6",
+    "dataset": "cifar10.1_v6",
+    "device": "mps",
+    "labels_sha256": "ae40beda001693674edc94d925ee8268cfe68905f8f9aff800c8dcdfcd6c9448",
+    "total": 2000
+  }
+]
