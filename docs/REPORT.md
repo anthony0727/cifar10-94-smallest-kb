@@ -138,6 +138,39 @@ This is not a newly trained model or a leaderboard-ready claim. The public
 CIFAR-10 test split was used during exploration, so the honest framing is
 exploratory full-test result until a locked validation/test protocol is rerun.
 
+## Re-validation (2026-12-10)
+
+`scripts/revalidate.py` fixes the protocol in its docstring before computing
+anything. Candidates: 5-bit weights and rest tensors, per-channel kernel
+scales, log-scale stream of 4–8 bits; fewest scale bits wins. Device: MPS.
+
+| Step | Data used for the choice | Choice | Reported on | Correct | Accuracy | Wilson 95% |
+|---|---|---|---|---:|---:|---|
+| A | test half 1 (5,000, seed 0) | log6 | test half 2 | 4718/5000 | 94.36% | 93.69–94.97% |
+| B | training set only (drop ≤ 0.6 pt vs float) | log6 | full test | 9419/10000 | 94.19% | 93.71–94.63% |
+
+Selection-half accuracies (4–8 bits): 92.76, 93.80, 94.02, 93.88, 94.02%.
+Training accuracies: float 98.59%; 4–8 bits 97.13, 97.97, 98.07, 98.03, 98.11%.
+
+Reference measurements:
+
+| Model | CIFAR-10 test | CIFAR-10.1 v6 |
+|---|---:|---:|
+| float `tiniest` checkpoint | 94.63% | 87.15% |
+| packed log6 artifact | 94.19% | 86.40% |
+
+Reading:
+
+- Both clean selection rules choose the published configuration, so selecting
+  on the full test split did not change the artifact.
+- The CIFAR-10.1 drop is the checkpoint's own (94.63% to 87.15%); packing adds
+  0.75 points there and 0.44 points on CIFAR-10. It is not evidence that the
+  packing overfit the test split.
+- The 94% bar lies inside both intervals. The honest claim is a point estimate
+  of 94.2–94.4%, not a statistically established pass.
+- Not removed: the configuration family was chosen during exploration that saw
+  full-test numbers.
+
 ## Benchmark Claim Requirement
 
 Use a validation split for all variant selection, freeze the artifact-building

@@ -35,8 +35,15 @@ side channel, and evaluation protocol.
 - CIFAR-10.1 v6 check: 86.40%, showing a real generalization drop.
 - Invalid oracle control: 5,020 bytes, 100.00% on original CIFAR-10 order, but
   9.65% on CIFAR-10.1.
-- Caveat: the public CIFAR-10 test split was touched during exploration, so
-  this is an exploratory full-test result, not a locked benchmark claim.
+- Re-validation (`scripts/revalidate.py`, `experiments/revalidation.json`):
+  choosing the configuration on half of the test set, or on training images
+  only, picks the same 6-bit log-scale artifact. The untouched test half scores
+  94.36% (95% CI 93.69–94.97%). The float checkpoint scores 94.63% on CIFAR-10
+  and 87.15% on CIFAR-10.1, so packing costs about 0.4–0.75 points on both.
+- Caveat: the 94% bar sits inside every 95% interval. The point estimates clear
+  it, but the data cannot rule out a true accuracy just under 94%. The
+  configuration family (5-bit weights, per-channel scales) was itself chosen
+  during exploration that used the full test split.
 
 See `docs/REPORT.md` for the result table, control, and stricter benchmark
 plan.

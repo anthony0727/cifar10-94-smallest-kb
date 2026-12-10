@@ -1,0 +1,172 @@
+{
+  "device": "mps",
+  "protocol": "Re-run the configuration choice without selecting on the reported images.\n\nProtocol, fixed before any number below was computed:\n\nCandidates are the configuration family of the published artifact: signed\n5-bit kernels and 5-bit rest tensors, per-channel kernel scales, and a\nlog-quantized scale stream of 4, 5, 6, 7 or 8 bits. Artifact size grows with\nthe scale bits, so \"smallest\" means fewest scale bits.\n\nA (primary). Split the 10,000 CIFAR-10 test images with a fixed permutation\n   (torch seed 0) into a 5,000-image selection half and a 5,000-image report\n   half. Choose the fewest scale bits whose selection-half accuracy is at\n   least 94%. Report that choice once on the report half, with a Wilson 95%\n   interval.\n\nB (no test images). The checkpoint was trained on the CIFAR-10 training set,\n   so training accuracy cannot be compared with 94%. Instead, allow the\n   quantized model to lose at most 0.6 points of training accuracy relative to\n   the float checkpoint (the model card's 94.6% minus the 94% bar), choose the\n   fewest scale bits within that budget, and evaluate the choice once on the\n   full test set.\n\nReference, not selection: the float checkpoint on CIFAR-10 test and on\nCIFAR-10.1 v6, and each chosen configuration on CIFAR-10.1 v6.\n",
+  "A_selection_half": {
+    "4": {
+      "correct": 4638,
+      "total": 5000,
+      "accuracy": 0.9276,
+      "wilson95": [
+        0.9200838747000706,
+        0.9344595865861671
+      ]
+    },
+    "5": {
+      "correct": 4690,
+      "total": 5000,
+      "accuracy": 0.938,
+      "wilson95": [
+        0.9309734893423246,
+        0.944354003743204
+      ]
+    },
+    "6": {
+      "correct": 4701,
+      "total": 5000,
+      "accuracy": 0.9402,
+      "wilson95": [
+        0.9332834977866166,
+        0.9464406174103007
+      ]
+    },
+    "7": {
+      "correct": 4694,
+      "total": 5000,
+      "accuracy": 0.9388,
+      "wilson95": [
+        0.9318132107311112,
+        0.945113054031286
+      ]
+    },
+    "8": {
+      "correct": 4701,
+      "total": 5000,
+      "accuracy": 0.9402,
+      "wilson95": [
+        0.9332834977866166,
+        0.9464406174103007
+      ]
+    }
+  },
+  "A_choice_scale_bits": 6,
+  "A_report_half": {
+    "correct": 4718,
+    "total": 5000,
+    "accuracy": 0.9436,
+    "wilson95": [
+      0.9368584836381648,
+      0.9496604111854436
+    ]
+  },
+  "B_float_train": {
+    "correct": 49295,
+    "total": 50000,
+    "accuracy": 0.9859,
+    "wilson95": [
+      0.9848285882282117,
+      0.9868967549127965
+    ]
+  },
+  "B_train": {
+    "4": {
+      "correct": 48563,
+      "total": 50000,
+      "accuracy": 0.97126,
+      "wilson95": [
+        0.9697589561451968,
+        0.972688636381314
+      ]
+    },
+    "5": {
+      "correct": 48983,
+      "total": 50000,
+      "accuracy": 0.97966,
+      "wilson95": [
+        0.9783853463242446,
+        0.9808609555712401
+      ]
+    },
+    "6": {
+      "correct": 49034,
+      "total": 50000,
+      "accuracy": 0.98068,
+      "wilson95": [
+        0.9794360456315852,
+        0.9818500995444179
+      ]
+    },
+    "7": {
+      "correct": 49015,
+      "total": 50000,
+      "accuracy": 0.9803,
+      "wilson95": [
+        0.9790445101108542,
+        0.9814816934508379
+      ]
+    },
+    "8": {
+      "correct": 49054,
+      "total": 50000,
+      "accuracy": 0.98108,
+      "wilson95": [
+        0.979848319245427,
+        0.9822377644719555
+      ]
+    }
+  },
+  "B_choice_scale_bits": 6,
+  "B_full_test": {
+    "correct": 9419,
+    "total": 10000,
+    "accuracy": 0.9419,
+    "wilson95": [
+      0.937143060170997,
+      0.9463175620636471
+    ]
+  },
+  "float_full_test": {
+    "correct": 9463,
+    "total": 10000,
+    "accuracy": 0.9463,
+    "wilson95": [
+      0.9417079031288422,
+      0.9505493399200868
+    ]
+  },
+  "float_report_half": {
+    "correct": 4737,
+    "total": 5000,
+    "accuracy": 0.9474,
+    "wilson95": [
+      0.9408617704701507,
+      0.9532512898185834
+    ]
+  },
+  "float_cifar10_1": {
+    "correct": 1743,
+    "total": 2000,
+    "accuracy": 0.8715,
+    "wilson95": [
+      0.8561183581817241,
+      0.8854572756658777
+    ]
+  },
+  "log6_cifar10_1": {
+    "correct": 1728,
+    "total": 2000,
+    "accuracy": 0.864,
+    "wilson95": [
+      0.8482772934674748,
+      0.8783270960897983
+    ]
+  },
+  "log6_full_test_reproduction": {
+    "correct": 9419,
+    "total": 10000,
+    "accuracy": 0.9419,
+    "wilson95": [
+      0.937143060170997,
+      0.9463175620636471
+    ]
+  }
+}
