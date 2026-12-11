@@ -1,7 +1,7 @@
 [project]
 name = "cifar-acc-94-smallest-kb"
 version = "0.1.0"
-description = "Exploratory CIFAR-10 94.19% full-test artifact-compression result in 61,861 bytes."
+description = "CIFAR-10 94.50% test accuracy in a 61,940-byte packed Tiniest artifact, evaluated once under a sealed protocol."
 requires-python = ">=3.11"
 dependencies = [
   "numpy>=2.0.0",

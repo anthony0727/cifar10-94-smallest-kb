@@ -140,3 +140,26 @@ These checks used no test or CIFAR-10.1 images.
 Each candidate takes about 13 minutes on an Apple M4 GPU through MPS. The runs
 are local because the Windows worker's SSH endpoint (port 2222) reset every
 connection on 2026-12-11.
+
+## Outcome
+
+Recorded on 2026-12-11, after the single test evaluation. Sequence:
+
+1. The protocol was sealed in `b352e32f`.
+2. The artifacts were frozen in `752b0149`.
+3. The single evaluation is in `experiments/v2_final_eval.json`.
+
+| Candidate | Bytes | Holdout agreement, end | CIFAR-10 test, CPU | Rule | Result |
+|---|---:|---:|---:|---|---|
+| C5 | 61,940 | 99.60% | 9450 (94.50%), Wilson 95% 94.04–94.93% | ≥ 9447 | pass |
+| C4 | 45,380 | 99.16% | 9444 (94.44%), Bonferroni 97.5% 93.90–94.93% | ≥ 9454 | miss |
+
+- MPS counts equal the CPU counts.
+- CIFAR-10.1 v6 accuracies:
+  - C5: 86.75%
+  - C4: 87.00%
+  - float teacher: 87.15%
+- Against the predictions:
+  - C5 landed on its predicted 94.5%.
+  - C4 beat its predicted 94.2% but still missed its stricter rule.
+  - Holdout agreement met both predictions.

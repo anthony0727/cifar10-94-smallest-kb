@@ -1,31 +1,82 @@
-# Report: CIFAR-10 94.19% in 61,861 Bytes
+# Report: CIFAR-10 94.50% in 61,940 Bytes
 
 ## Claim
 
-Exploratory artifact-compression result:
+Result under the sealed protocol v2 ([PROTOCOL_V2.md](PROTOCOL_V2.md)):
 
 ```text
-94.19% full CIFAR-10 test accuracy
-61,861 bytes complete tar.zst inference artifact
+94.50% CIFAR-10 test accuracy, 9450 / 10000, Wilson 95% 94.04–94.93%
+61,940 bytes complete tar.zst inference artifact
+artifacts/v2/tiniest-qatkd-c5.tar.zst
+sha256 f309cd955e31720ba2a95d64e8133d2416a8a7fea2a05d298d52da36ada5eb06
 ```
 
-## Artifact
+## Protocol v2 Result (2026-12-11)
+
+Sequence, each step committed to `projects` main before the next:
+
+| Step | Commit |
+|---|---|
+| Protocol, recipe, pass rules and predictions sealed | `b352e32f` |
+| Training on CIFAR-10 training images only; artifacts built | — |
+| Artifact sha256s frozen in `artifacts/v2/FROZEN.json` | `752b0149` |
+| Single test evaluation, `experiments/v2_final_eval.json` | the commit that adds this section |
+
+Method: straight-through quantization-aware training with distillation from
+the float checkpoint. The loss is KL at temperature 4. The run is 5 epochs on
+45,000 training images, using AdamW at a learning rate of 2e-4 with cosine
+decay. The training forward pass equals the shipped artifact's weights exactly.
+
+The build path reproduces v1 byte for byte from the float checkpoint.
+
+| Artifact | Bytes | CIFAR-10 test, CPU | Wilson 95% | Bonferroni 97.5% | One-sided p vs 94% | CIFAR-10.1 v6 |
+|---|---:|---:|---|---|---:|---:|
+| C5, 5-bit, primary | 61,940 | 9450 (94.50%) | 94.04–94.93% | 93.97–94.99% | 0.018 | 86.75% |
+| C4, 4-bit, exploratory | 45,380 | 9444 (94.44%) | 93.97–94.87% | 93.90–94.93% | 0.032 | 87.00% |
+| float checkpoint | reference | 9463 (94.63%) | 94.17–95.05% | 94.10–95.11% | 0.004 | 87.15% |
+
+MPS gave the same counts as CPU for both artifacts.
+
+| Candidate | Holdout agreement with teacher, start → end | Predicted test | Measured test | Pre-registered rule | Outcome |
+|---|---|---:|---:|---|---|
+| C5 | 99.04% → 99.60% | 94.5% | 94.50% | ≥ 9447 correct | pass by 3 images |
+| C4 | 98.14% → 99.16% | 94.2% | 94.44% | ≥ 9454 correct | miss by 10 images |
+
+Reading:
+
+- Weakness 1 is fixed for C5. Its 95% interval excludes 94%. The margin is
+  thin: the lower bound is 94.04%.
+- Weakness 2 is fixed for the v2 artifacts: no test image or label informed any
+  choice. The 5-bit size class itself came from the earlier test-informed
+  exploration, and v2 re-tests it with one look.
+- The 4-bit C4 artifact gives 94.44% in 45,380 bytes. That is above 94%, but
+  under its stricter two-look rule it is not established.
+- Packing loss falls from 0.44 to 0.13 points on CIFAR-10, and from 0.75 to
+  0.40 points on CIFAR-10.1.
+- One training seed per candidate. A rerun would give a different artifact.
+
+## v1 Artifact (Published Earlier)
 
 ```text
 artifacts/tiniest-pc5w5r-log6-golf-no-manifest.tar.zst
 sha256 7bd4ab3595667d32f33f27bdf33305877547dddede88a92459ecabebe907f410
 ```
 
-The complete artifact includes loader code, scales, weights, and run script.
-The current artifact uses a source-golfed constant-parameter loader, stronger
-zstd compression, and no runtime `manifest.json`; weights and scales are
-unchanged.
+v1 scores 94.19% (9419/10000) in 61,861 bytes. The complete artifact
+includes loader code, scales, weights, and run script. It uses:
+
+- a source-golfed constant-parameter loader;
+- stronger zstd compression;
+- no runtime `manifest.json`.
+
+Its weights and scales come from plain post-training packing of the float
+checkpoint. v2 uses the same loader and container.
 
 ## Why This Matters
 
 A tiny CIFAR-10 artifact is only interesting if the benchmark rules make the
 number meaningful. The strict result shows how far a public Tiniest-derived
-classifier can be packed while keeping 94.19% full-test accuracy. The invalid
+classifier can be packed while keeping 94.50% full-test accuracy (v1: 94.19%). The invalid
 oracle shows that an unconstrained byte/accuracy objective collapses into test
 set addressing.
 
@@ -65,7 +116,7 @@ The interpretation was built from these inputs:
   proves a raw byte/accuracy metric can be gamed if test-set addressing is
   allowed.
 
-## Result Table
+## v1 Result Table
 
 | Variant | Bytes | Correct | Accuracy | Note |
 |---|---:|---:|---:|---|
@@ -134,9 +185,17 @@ Sources:
 
 ## Threats To Validity
 
-This is not a newly trained model or a leaderboard-ready claim. The public
-CIFAR-10 test split was used during exploration, so the honest framing is
-exploratory full-test result until a locked validation/test protocol is rerun.
+- v1 (94.19%): the public CIFAR-10 test split was used during the exploration
+  that chose its format. The re-validation below shows that clean selection
+  picks the same configuration. Its 95% interval still includes 94%.
+- v2 C5 (94.50%):
+  - The configuration and recipe were sealed before training, and the test
+    split was evaluated once.
+  - The remaining limits are the 3-image pass margin, the size class inherited
+    from v1's exploration, and a single training seed.
+- The CIFAR-10 test split has been reused by the whole field for years. Recht
+  et al. show that this makes absolute accuracy numbers brittle, so the
+  CIFAR-10.1 column is reported alongside.
 
 ## Re-validation (2026-12-10)
 
@@ -173,6 +232,6 @@ Reading:
 
 ## Benchmark Claim Requirement
 
-Use a validation split for all variant selection, freeze the artifact-building
-code and chosen configuration, then run the CIFAR-10 test split once and report
-that final held-out result.
+Choose every variant without the test split, freeze the artifact-building code
+and the chosen artifact, then run the CIFAR-10 test split once and report that
+result. Protocol v2 follows this requirement.

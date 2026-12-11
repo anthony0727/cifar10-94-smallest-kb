@@ -1,0 +1,136 @@
+{
+  "frozen": {
+    "frozen_at": "2026-12-11T09:29:46+0900",
+    "protocol": "docs/PROTOCOL_V2.md",
+    "pass_rule": {
+      "C5": "CPU test correct >= 9447 (Wilson 95% lower bound > 94%)",
+      "C4": "CPU test correct >= 9454 (Wilson 97.5% lower bound > 94%)"
+    },
+    "artifacts": [
+      {
+        "id": "C5",
+        "role": "primary",
+        "artifact": "artifacts/v2/tiniest-qatkd-c5.tar.zst",
+        "artifact_bytes": 61940,
+        "sha256": "f309cd955e31720ba2a95d64e8133d2416a8a7fea2a05d298d52da36ada5eb06",
+        "kernel_bits": 5,
+        "rest_bits": 5,
+        "holdout_final": {
+          "holdout_student_acc": 0.985,
+          "holdout_teacher_acc": 0.987,
+          "holdout_agreement": 0.996
+        }
+      },
+      {
+        "id": "C4",
+        "role": "secondary, exploratory",
+        "artifact": "artifacts/v2/tiniest-qatkd-c4.tar.zst",
+        "artifact_bytes": 45380,
+        "sha256": "ba5ec698b517e14f6fc53b6735a5bc4670d98d5f9675b7d775815e3e983759a8",
+        "kernel_bits": 4,
+        "rest_bits": 5,
+        "holdout_final": {
+          "holdout_student_acc": 0.9822,
+          "holdout_teacher_acc": 0.987,
+          "holdout_agreement": 0.9916
+        }
+      }
+    ]
+  },
+  "results": {
+    "C5": {
+      "artifact_bytes": 61940,
+      "cifar10_test_cpu": {
+        "correct": 9450,
+        "total": 10000,
+        "accuracy": 0.945,
+        "wilson95": [
+          0.9403583808106414,
+          0.9492998606340669
+        ],
+        "wilson97_5": [
+          0.9396629914649598,
+          0.9498901070739542
+        ],
+        "one_sided_p_vs_94": 0.017608140487995413
+      },
+      "cifar10_test_mps_correct": 9450,
+      "cifar10_1_cpu": {
+        "correct": 1735,
+        "total": 2000,
+        "accuracy": 0.8675,
+        "wilson95": [
+          0.851934497658304,
+          0.8816564725677892
+        ],
+        "wilson97_5": [
+          0.8495833893245326,
+          0.8835749581802679
+        ],
+        "one_sided_p_vs_94": 0.9999999999993763
+      }
+    },
+    "C4": {
+      "artifact_bytes": 45380,
+      "cifar10_test_cpu": {
+        "correct": 9444,
+        "total": 10000,
+        "accuracy": 0.9444,
+        "wilson95": [
+          0.9397357608458672,
+          0.9487229413968934
+        ],
+        "wilson97_5": [
+          0.9390371716727617,
+          0.94931652942992
+        ],
+        "one_sided_p_vs_94": 0.032388105236481286
+      },
+      "cifar10_test_mps_correct": 9444,
+      "cifar10_1_cpu": {
+        "correct": 1740,
+        "total": 2000,
+        "accuracy": 0.87,
+        "wilson95": [
+          0.8545488755083652,
+          0.8840325094811707
+        ],
+        "wilson97_5": [
+          0.8522132396329999,
+          0.8859325796235339
+        ],
+        "one_sided_p_vs_94": 0.9999999999993763
+      }
+    },
+    "float_teacher": {
+      "cifar10_test_cpu": {
+        "correct": 9463,
+        "total": 10000,
+        "accuracy": 0.9463,
+        "wilson95": [
+          0.9417079031288422,
+          0.9505493399200868
+        ],
+        "wilson97_5": [
+          0.941019519818654,
+          0.9511322731654299
+        ],
+        "one_sided_p_vs_94": 0.0037903096329637946
+      },
+      "cifar10_1_cpu": {
+        "correct": 1743,
+        "total": 2000,
+        "accuracy": 0.8715,
+        "wilson95": [
+          0.8561183581817241,
+          0.8854572756658777
+        ],
+        "wilson97_5": [
+          0.8537921267889144,
+          0.8873461755186594
+        ],
+        "one_sided_p_vs_94": 0.9999999999993763
+      }
+    }
+  }
+}
