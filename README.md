@@ -40,6 +40,11 @@ No test image or label was used to build it:
     v2 re-tests that class with one look; it does not select within it.
   - Each candidate is one training seed, so this measures one artifact, not
     the spread of the recipe.
+  - The upstream checkpoint was trained on the training split only, according
+    to `xvel/cifar10-tiniest/train.py`, which uses the test split only for a
+    final report. xvel reports a 5-run average of 94.4%, and this checkpoint
+    measures 94.63%. If it was picked as the best of several runs by test
+    accuracy, that selection happened upstream of this work.
 - `scripts/revalidate.py` showed that clean selection would also have picked
   v1's configuration. `experiments/revalidation.json` has the numbers.
 
@@ -98,8 +103,8 @@ This repo's local work is:
 
 ## Scope
 
-This repo is only for the CIFAR artifact result. It does not currently depend
-on STOKE or Gymnasium; those search experiments live in the separate `fun-gym`
-repo until they produce a real CIFAR artifact improvement.
+This repo is only for the CIFAR artifact result. It does not depend on STOKE
+or Gymnasium; those search experiments are kept elsewhere until they produce a
+real CIFAR artifact improvement.
 
 The [66 KiB experiment](variants/66kib-stoke-gym/) preserves the earlier compression result, its packaging code and the accompanying STOKE environment.

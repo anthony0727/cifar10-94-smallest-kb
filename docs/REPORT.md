@@ -193,6 +193,11 @@ Sources:
     split was evaluated once.
   - The remaining limits are the 3-image pass margin, the size class inherited
     from v1's exploration, and a single training seed.
+- Upstream: `xvel/cifar10-tiniest/train.py` trains on the training split and
+  uses the test split only for a final report. xvel reports a 5-run average of
+  94.4%, and this checkpoint measures 94.63%. If the uploaded checkpoint was the
+  best of several runs by test accuracy, that selection happened upstream of
+  this work, and the teacher carries it.
 - The CIFAR-10 test split has been reused by the whole field for years. Recht
   et al. show that this makes absolute accuracy numbers brittle, so the
   CIFAR-10.1 column is reported alongside.
