@@ -1,0 +1,6 @@
+{"epoch": 0, "step": 0, "holdout_student_acc": 0.9736, "holdout_teacher_acc": 0.987, "holdout_agreement": 0.9814}
+{"epoch": 1, "step": 175, "train_kd_loss": 0.06983933614833014, "seconds": 153.1, "holdout_student_acc": 0.9836, "holdout_teacher_acc": 0.987, "holdout_agreement": 0.9912}
+{"epoch": 2, "step": 350, "train_kd_loss": 0.04291827001741954, "seconds": 312.6, "holdout_student_acc": 0.9838, "holdout_teacher_acc": 0.987, "holdout_agreement": 0.9904}
+{"epoch": 3, "step": 525, "train_kd_loss": 0.0437571474484035, "seconds": 470.8, "holdout_student_acc": 0.9816, "holdout_teacher_acc": 0.987, "holdout_agreement": 0.9894}
+{"epoch": 4, "step": 700, "train_kd_loss": 0.04228457736117499, "seconds": 628.5, "holdout_student_acc": 0.9812, "holdout_teacher_acc": 0.987, "holdout_agreement": 0.9902}
+{"epoch": 5, "step": 875, "train_kd_loss": 0.03741987264582089, "seconds": 786.9, "holdout_student_acc": 0.9822, "holdout_teacher_acc": 0.987, "holdout_agreement": 0.9916}

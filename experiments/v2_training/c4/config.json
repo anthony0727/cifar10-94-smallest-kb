@@ -1,0 +1,18 @@
+{
+  "batch_size": 256,
+  "cache": ".cache",
+  "clip": 1.0,
+  "data": "data",
+  "device": "mps",
+  "epochs": 5,
+  "holdout": 5000,
+  "kernel_bits": 4,
+  "lr": 0.0002,
+  "max_steps": 0,
+  "out": "runs/v2-c4",
+  "rest_bits": 5,
+  "scale_bits": 6,
+  "seed": 0,
+  "temperature": 4.0,
+  "warmup": 100
+}

@@ -1,0 +1,38 @@
+{
+  "frozen_at": "2026-12-11T09:29:46+0900",
+  "protocol": "docs/PROTOCOL_V2.md",
+  "pass_rule": {
+    "C5": "CPU test correct >= 9447 (Wilson 95% lower bound > 94%)",
+    "C4": "CPU test correct >= 9454 (Wilson 97.5% lower bound > 94%)"
+  },
+  "artifacts": [
+    {
+      "id": "C5",
+      "role": "primary",
+      "artifact": "artifacts/v2/tiniest-qatkd-c5.tar.zst",
+      "artifact_bytes": 61940,
+      "sha256": "f309cd955e31720ba2a95d64e8133d2416a8a7fea2a05d298d52da36ada5eb06",
+      "kernel_bits": 5,
+      "rest_bits": 5,
+      "holdout_final": {
+        "holdout_student_acc": 0.985,
+        "holdout_teacher_acc": 0.987,
+        "holdout_agreement": 0.996
+      }
+    },
+    {
+      "id": "C4",
+      "role": "secondary, exploratory",
+      "artifact": "artifacts/v2/tiniest-qatkd-c4.tar.zst",
+      "artifact_bytes": 45380,
+      "sha256": "ba5ec698b517e14f6fc53b6735a5bc4670d98d5f9675b7d775815e3e983759a8",
+      "kernel_bits": 4,
+      "rest_bits": 5,
+      "holdout_final": {
+        "holdout_student_acc": 0.9822,
+        "holdout_teacher_acc": 0.987,
+        "holdout_agreement": 0.9916
+      }
+    }
+  ]
+}
