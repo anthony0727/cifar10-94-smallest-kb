@@ -13,14 +13,14 @@ sha256 f309cd955e31720ba2a95d64e8133d2416a8a7fea2a05d298d52da36ada5eb06
 
 ## Protocol v2 Result (2026-12-11)
 
-Sequence, each step committed to `projects` main before the next:
+Sequence, each step committed before the next (links point into this repository's history):
 
 | Step | Commit |
 |---|---|
-| Protocol, recipe, pass rules and predictions sealed | `b352e32f` |
+| Protocol, recipe, pass rules and predictions sealed | [`ca8e20eb`](https://github.com/anthony0727/cifar10-94-smallest-kb/commit/ca8e20eb5607c2a8e9fe8dd6768a75f6fd2bd32d) |
 | Training on CIFAR-10 training images only; artifacts built | — |
-| Artifact sha256s frozen in `artifacts/v2/FROZEN.json` | `752b0149` |
-| Single test evaluation, `experiments/v2_final_eval.json` | the commit that adds this section |
+| Artifact sha256s frozen in `artifacts/v2/FROZEN.json` | [`d1fb1d2a`](https://github.com/anthony0727/cifar10-94-smallest-kb/commit/d1fb1d2a7bdf0c7f8cf899bd395f05a5337034b0) |
+| Single test evaluation, `experiments/v2_final_eval.json` | [`77d5e349`](https://github.com/anthony0727/cifar10-94-smallest-kb/commit/77d5e34967119ee818a8dea82589565eed39be75) |
 
 Method: straight-through quantization-aware training with distillation from
 the float checkpoint. The loss is KL at temperature 4. The run is 5 epochs on

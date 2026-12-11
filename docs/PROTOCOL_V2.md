@@ -145,9 +145,9 @@ connection on 2026-12-11.
 
 Recorded on 2026-12-11, after the single test evaluation. Sequence:
 
-1. The protocol was sealed in `b352e32f`.
-2. The artifacts were frozen in `752b0149`.
-3. The single evaluation is in `experiments/v2_final_eval.json`.
+1. The protocol was sealed in [`ca8e20eb`](https://github.com/anthony0727/cifar10-94-smallest-kb/commit/ca8e20eb5607c2a8e9fe8dd6768a75f6fd2bd32d).
+2. The artifacts were frozen in [`d1fb1d2a`](https://github.com/anthony0727/cifar10-94-smallest-kb/commit/d1fb1d2a7bdf0c7f8cf899bd395f05a5337034b0).
+3. The single evaluation is in `experiments/v2_final_eval.json`, added in [`77d5e349`](https://github.com/anthony0727/cifar10-94-smallest-kb/commit/77d5e34967119ee818a8dea82589565eed39be75).
 
 | Candidate | Bytes | Holdout agreement, end | CIFAR-10 test, CPU | Rule | Result |
 |---|---:|---:|---:|---|---|
